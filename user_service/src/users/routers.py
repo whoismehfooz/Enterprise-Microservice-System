@@ -6,7 +6,7 @@ from src.users.controllers import create_user_controller , get_user_by_username_
 from src.users.schemas import UserResponseSchema, UserCreateSchema
 from src.users.models import UserModel
 from src.auth.security import get_logged_in_user
-
+from src.auth.service_auth import verify_service_key
 
 user_router = APIRouter(
     prefix="/users",
@@ -19,9 +19,14 @@ async def register_user_endpoint(user: UserCreateSchema,db: Session = Depends(ge
     return create_user_controller(user, db)
 
 
-
+# This is for SERVICE COMMUNICATION..
 @user_router.get('/{username}', response_model=UserResponseSchema, status_code=status.HTTP_200_OK)
-async def get_user_endpoint(username: str, db: Session = Depends(get_db), current_user: UserModel = Depends(get_logged_in_user)):
+async def get_user_endpoint(username: str, db: Session = Depends(get_db), service:bool =Depends(verify_service_key)):
+    return get_user_by_username_controller(username, db)
+
+
+@user_router.get('/me/{username}', response_model=UserResponseSchema, status_code=status.HTTP_200_OK)
+async def get_user_endpoint(username: str, db: Session = Depends(get_db), current_user:UserModel=Depends(get_logged_in_user)):
     return get_user_by_username_controller(username, db)
 
 
