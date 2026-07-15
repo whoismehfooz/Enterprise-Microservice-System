@@ -1,0 +1,34 @@
+services:
+
+  user-service:
+    build:
+      context: ./user_service
+    container_name: user-service
+    env_file:
+      - ./user_service/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./user_service/user.db:/app/user.db
+    restart: unless-stopped
+    networks:
+      - microservice-network
+
+  order-service:
+    build:
+      context: ./order_service
+    container_name: order-service
+    env_file:
+      - ./order_service/.env
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./order_service/order.db:/app/order.db
+    depends_on:
+      - user-service
+    restart: unless-stopped
+    networks:
+      - microservice-network
+
+networks:
+  microservice-network:
