@@ -74,9 +74,11 @@ The project demonstrates authentication, service-to-service communication, Docke
 
         └──────── Docker Network ────────┘
 ```
+```
 <p align="center">
 <img src="docs/architecture.png" width="900">
 </p>
+```
 ---
 
 # 📂 Project Structure
